@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still scrolling after the bedtime you chose? | Bedtime app-block prototype</title>
+<meta name="description" content="A student prototype: choose the apps to block and when the block starts and ends, then watch a simulated night. This page does not block apps on your phone.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Still scrolling after the bedtime you chose?">
+<meta property="og:description" content="Explore a prototype that simulates blocking the apps you choose at bedtime.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--main:#6C5CE7;--deep:#3F338F;--night:#232150;--ink:#2E2B4A;--sub:#6B6890;--light:#ECEAFF;--bg:#F7F6FF;--moon:#FFE38A;--line:#DCD8FA}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Meiryo UI",Meiryo,"Noto Sans JP",system-ui,sans-serif;font-weight:500;color:var(--ink);line-height:1.7;font-size:17px;background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:8px;justify-content:center;padding:14px 0 0;color:#CFCBFF;font-weight:700;font-size:15px}
+.hero{background:linear-gradient(180deg,#1E1C47 0%,#3A3480 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{max-width:880px}
+.hero .in{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;align-items:center;padding:20px 0 34px}
+.hero h1{font-size:27px;line-height:1.5;margin:0 0 14px;color:#fff}
+.hero h1 span{background:linear-gradient(transparent 64%,rgba(255,227,138,.45) 64%)}
+.hero p{margin:0 0 20px;color:#E6E4FF}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--moon);color:var(--night);font-weight:700;padding:12px 26px;border-radius:999px;text-decoration:none;font-size:16.5px;line-height:1.5;box-shadow:0 4px 0 #C9A93F}
+.btn.main{background:var(--main);color:#fff;box-shadow:0 4px 0 #4B3EB8}
+.btn.white{background:#fff;color:var(--deep);box-shadow:0 4px 0 #BDB6F5}
+.hero p.small{font-size:13px;color:#B9B5E8;margin:18px 0 0}
+.wave{display:block;width:100%;height:38px}
+section{padding:40px 0 8px}
+h2{display:flex;align-items:center;gap:12px;font-size:22px;color:var(--deep);margin:0 0 18px}
+h2 .ic{flex:none;width:46px;height:46px;border-radius:50%;background:var(--light);display:grid;place-items:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:#fff;border-radius:22px;padding:18px 16px;text-align:center;box-shadow:0 4px 0 var(--line);font-size:15.5px;line-height:1.7}
+.card svg{display:block;margin:0 auto 8px}
+.record{background:#fff;border-radius:22px;padding:20px 22px;box-shadow:0 4px 0 var(--line)}
+.record .label{display:inline-block;background:#FFF1C2;color:#6B5200;font-size:12.5px;border-radius:999px;padding:2px 12px;font-weight:700;margin-bottom:12px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.timeline div{background:var(--light);border-radius:18px;padding:12px 8px}
+.timeline small{display:block;color:var(--sub);font-size:13px}
+.timeline b{display:block;color:var(--deep);font-size:17px;line-height:1.4}
+.record p.cap{font-size:14px;color:var(--sub);margin:12px 0 0}
+.src{font-size:13px;color:var(--sub)}
+.src a{color:var(--deep)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cmp>div{border-radius:22px;padding:18px 20px;background:#fff;box-shadow:0 4px 0 var(--line)}
+.cmp>div.new{background:var(--light);box-shadow:0 4px 0 #BDB6F5}
+.cmp h3{margin:0 0 8px;font-size:17px;color:var(--sub)}
+.cmp .new h3{color:var(--deep)}
+.cmp dl{margin:0}.cmp dt{font-size:13px;color:var(--sub);margin-top:8px}.cmp dd{margin:0;font-weight:700;line-height:1.6}
+.cmp div:not(.new) dd{font-weight:500}
+.note{font-size:14px;color:var(--sub)}
+.try{background:#fff;border:3px dashed #BDB6F5;border-radius:28px;text-align:center;padding:30px 20px 34px;margin-top:40px}
+.try h2{justify-content:center}
+.steps{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0 20px}
+.steps span{background:var(--light);border-radius:999px;padding:4px 16px;font-size:15px;color:var(--deep);font-weight:700}
+details{background:#fff;border-radius:18px;margin:10px 0;padding:14px 18px;box-shadow:0 3px 0 var(--line)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 0}
+.cta{background:linear-gradient(180deg,#3A3480,#1E1C47);color:#fff;text-align:center;padding:44px 0 50px;margin-top:44px;border-radius:40px 40px 0 0}
+.cta h2{color:#fff;justify-content:center}
+.cta h2 .ic{background:rgba(255,255,255,.18)}
+footer{padding:22px 20px;font-size:13px;color:var(--sub);text-align:center;background:#fff}
+@media(max-width:600px){body{font-size:16px}.btn{font-size:14.5px;padding:12px 18px}.hero svg.illust{max-width:240px;margin:0 auto}.hero .in{grid-template-columns:1fr;text-align:center}.hero h1{font-size:24px}.cards,.cmp{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}h2{font-size:20px}}
+</style>
+</head>
+<body>
+<!-- ① Top: one line in the reader's words + one button -->
+<div class="hero"><div class="wrap">
+ <div class="brand">
+  <svg width="22" height="22" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="#FFE38A"/></svg>
+  Bedtime app block (student prototype)
+ </div>
+ <div class="in">
+  <div>
+   <h1><span>Still scrolling after the bedtime you chose?</span></h1>
+   <p>Explore a prototype that simulates blocking the apps you choose at bedtime.</p>
+   <a class="btn" href="demo.html?from=hero">Try the bedtime demo (3 taps)
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#232150" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+   <p class="small">Interactive simulation. This page does not block apps on your phone. No registration, no name needed.</p>
+  </div>
+  <!-- Illustration: a student in bed with a glowing phone (SVG) -->
+  <svg class="illust" viewBox="0 0 300 260" width="100%" role="img" aria-label="Illustration of a student in bed looking at a phone at night">
+   <circle cx="236" cy="52" r="26" fill="#FFE38A"/><circle cx="248" cy="44" r="24" fill="#2A2763"/>
+   <g fill="#fff" opacity=".85"><circle cx="40" cy="40" r="2.2"/><circle cx="90" cy="22" r="1.6"/><circle cx="160" cy="34" r="2"/><circle cx="196" cy="90" r="1.5"/><circle cx="60" cy="96" r="1.6"/><circle cx="280" cy="110" r="2"/></g>
+   <!-- bed -->
+   <rect x="22" y="176" width="256" height="50" rx="16" fill="#8E84F0"/>
+   <rect x="22" y="214" width="256" height="22" rx="8" fill="#5B50C9"/>
+   <rect x="28" y="236" width="14" height="16" rx="4" fill="#4337A8"/><rect x="258" y="236" width="14" height="16" rx="4" fill="#4337A8"/>
+   <rect x="36" y="150" width="70" height="36" rx="16" fill="#fff"/>
+   <!-- person -->
+   <path d="M96 182c10-30 40-42 74-40 34 2 60 16 72 40z" fill="#C9C2FF"/>
+   <circle cx="88" cy="150" r="26" fill="#FFE1CF"/>
+   <path d="M62 148c0-18 12-28 28-28 14 0 26 10 25 26-10-1-19-6-24-14-6 9-17 15-29 16z" fill="#3B2C2A"/>
+   <path d="M78 152c3 2 7 2 9 0" stroke="#3B2C2A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+   <path d="M95 151c3 2 7 2 9 0" stroke="#3B2C2A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+   <!-- phone glow -->
+   <circle cx="132" cy="128" r="34" fill="#FFE38A" opacity=".18"/>
+   <rect x="120" y="108" width="24" height="40" rx="5" fill="#2E2B4A" transform="rotate(-14 132 128)"/>
+   <rect x="123" y="112" width="18" height="30" rx="3" fill="#FFF6CF" transform="rotate(-14 132 128)"/>
+   <path d="M112 150c6-4 12-10 16-18" stroke="#FFE1CF" stroke-width="9" stroke-linecap="round" fill="none"/>
+   <text x="196" y="132" font-size="20" fill="#CFCBFF" font-family="sans-serif">z</text><text x="210" y="116" font-size="14" fill="#CFCBFF" font-family="sans-serif" opacity=".7">z</text>
+  </svg>
+ </div>
+</div>
+<svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20c100-26 200-26 300 0s200 26 300 0 200-26 300 0 200 26 300 0v20H0z" fill="#F7F6FF"/></svg>
+</div>
+<main class="wrap">
+<!-- ② Who this page is for -->
+<section>
+ <h2><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6C5CE7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6"/><circle cx="18" cy="11" r="2.5"/><path d="M17 15.5c3 0 4.5 1.8 5 4.5"/></svg></span>Who this page is for</h2>
+ <div class="cards">
+  <div class="card"><svg width="54" height="54" viewBox="0 0 48 48" fill="none" stroke="#6C5CE7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14l8 4 12-6 8 4v20H10z" fill="#ECEAFF"/><path d="M18 18v20M30 12v20"/></svg>University students who use social media near bedtime</div>
+  <div class="card"><svg width="54" height="54" viewBox="0 0 48 48" fill="none" stroke="#6C5CE7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="26" r="15" fill="#ECEAFF"/><path d="M24 17v9l6 4"/><path d="M12 8l-5 5M36 8l5 5"/></svg>You sometimes keep scrolling longer than you meant to</div>
+  <div class="card"><svg width="54" height="54" viewBox="0 0 48 48" fill="none" stroke="#6C5CE7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h32v20H22l-8 7v-7H8z" fill="#ECEAFF"/><path d="M15 19h18M15 25h11"/></svg>You have tried something to stop, and can tell us how it went</div>
+ </div>
+</section>
+<!-- ③ What is happening now (one author's night, n=1) -->
+<section>
+ <h2><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6C5CE7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span>What is happening now</h2>
+ <div class="record">
+  <span class="label">One team member's own night (n=1), not a survey</span>
+  <div class="timeline">
+   <div><small>Intended bedtime</small><b>12 am</b></div>
+   <div><small>Apps used</small><b>Instagram, YouTube</b></div>
+   <div><small>Stopped at</small><b>2 am</b></div>
+   <div><small>Next day</small><b>Tired</b></div>
+  </div>
+  <p class="cap">This is one person's report. We do not yet know how often this happens to other students, or what causes it. That is what we want to learn.</p>
+ </div>
+ <p class="src">We have not collected statistics yet. | <a href="index.html">Read more about this issue</a></p>
+</section>
+<!-- ④ What we are testing -->
+<section>
+ <h2><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6C5CE7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></span>What we are testing</h2>
+ <div class="cmp">
+  <div><h3>Now</h3><dl>
+   <dt>How you stop</dt><dd>Deciding to stop yourself</dd>
+   <dt>At your bedtime</dt><dd>The apps stay open</dd></dl></div>
+  <div class="new"><h3>The idea we are testing</h3><dl>
+   <dt>How you stop</dt><dd>Selected apps are blocked after the bedtime you choose</dd>
+   <dt>At your bedtime</dt><dd>Those apps become unavailable until the time you set</dd></dl></div>
+ </div>
+ <p class="note">This is an untested hypothesis, not a proven result. One open question: would people keep the block turned on, or switch it off?</p>
+</section>
+<!-- ⑤ Try the demo -->
+<div class="try">
+ <h2><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6C5CE7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18h3"/></svg></span>Try the bedtime demo</h2>
+ <div class="steps"><span>① Apps to block</span><span>② Block begins</span><span>③ Access returns</span></div>
+ <p>Choose 3 settings, then move a simulated clock through the night and see when the apps are blocked.</p>
+ <a class="btn main" href="demo.html?from=middle">Try the bedtime demo (3 taps)
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+</div>
+<!-- ⑥ FAQ -->
+<section>
+ <h2><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6C5CE7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"/><path d="M12 17h.01"/></svg></span>FAQ</h2>
+ <details open><summary>Will this block apps on my phone?</summary><p>No. The demo is an interactive simulation in your browser. It does not touch your phone or any app.</p></details>
+ <details><summary>Does blocking apps help people sleep earlier?</summary><p>We do not know yet. It is an untested idea, and we are talking with students to find out whether it fits their real nights.</p></details>
+ <details><summary>Are my demo choices saved?</summary><p>No. Your choices stay on the page. Only if you open the form and send it do we receive anything.</p></details>
+ <details><summary>Who runs this page?</summary><p>Students of “Startup Training II” at Chiba University made it as part of their studies. We do not solicit for profit.</p></details>
+</section>
+</main>
+<!-- ⑦ Last action: please tell us your story (to the form) -->
+<div class="cta"><div class="wrap">
+ <h2><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg></span>Please tell us your story</h2>
+ <p>What keeps you on your phone at bedtime, and what have you tried?<br>Please talk with us online for 30 minutes.</p>
+ <a class="btn white" href="https://docs.google.com/forms/d/e/1FAIpQLSc2yRPi5olZq7VQknaySciW26WEOZUh8NRgrUNeDZ6ZnuHuow/viewform?usp=publish-editor" target="_blank" rel="noopener">Tell us your story (30 min, online)</a>
+</div></div>
+<footer>Made by students of Startup Training II, Chiba University, as part of their studies | November 2026</footer>
+</body>
+</html>

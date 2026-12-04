@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try the bedtime demo | Bedtime app block (student prototype)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--main:#6C5CE7;--deep:#3F338F;--night:#232150;--ink:#2E2B4A;--sub:#6B6890;--light:#ECEAFF;--bg:#F7F6FF;--moon:#FFE38A;--line:#DCD8FA}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Meiryo UI",Meiryo,"Noto Sans JP",system-ui,sans-serif;font-weight:500;color:var(--ink);line-height:1.8;font-size:17px;background:var(--bg)}
+header{background:linear-gradient(180deg,#1E1C47,#3A3480);color:#fff;padding:14px 20px;text-align:center;font-weight:700;display:flex;gap:8px;justify-content:center;align-items:center}
+.notice{background:#FFF1C2;color:#6B5200;text-align:center;font-size:13.5px;font-weight:700;padding:6px 16px}
+.wrap{max-width:640px;margin:0 auto;padding:22px 20px 60px}
+.bar{height:10px;background:#fff;border-radius:999px;margin-bottom:8px;box-shadow:inset 0 0 0 2px var(--line)}
+.bar i{display:block;height:10px;background:var(--main);border-radius:999px;width:33%;transition:width .3s}
+.step{font-size:13px;color:var(--sub);margin-bottom:6px;text-align:center}
+#pic{text-align:center;margin:6px 0 2px}
+h1{font-size:22px;margin:0 0 18px;line-height:1.55;text-align:center;color:var(--deep)}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-radius:999px;padding:16px 22px;margin:12px 0;font-size:17px;font-weight:500;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.opt:before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:3px solid #BDB6F5;background:#fff}
+.opt.sel:before,.opt:hover:before{background:var(--main);border-color:var(--main)}
+.opt:hover{background:var(--light)}
+.link{background:none;border:0;color:var(--sub);font-family:inherit;font-size:14.5px;cursor:pointer;text-decoration:underline;padding:6px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.tag{display:inline-block;background:var(--light);color:var(--deep);border-radius:999px;padding:3px 14px;font-size:13.5px;margin:0 6px 6px 0;font-weight:700}
+#result h1{text-align:left}
+/* simulated phone */
+.phone{max-width:300px;margin:18px auto 10px;background:#1B1A33;border-radius:36px;padding:14px;box-shadow:0 8px 0 #CFCAF7}
+.screen{border-radius:26px;padding:16px 14px 18px;min-height:330px;transition:background .4s;position:relative;overflow:hidden}
+.screen.day{background:linear-gradient(180deg,#BFD8FF,#EAF2FF)}
+.screen.night{background:linear-gradient(180deg,#1E1C47,#3A3480)}
+.clock{text-align:center;font-size:38px;font-weight:700;line-height:1.2;letter-spacing:.02em}
+.screen.night .clock{color:#fff}.screen.day .clock{color:var(--night)}
+.state{text-align:center;font-size:13.5px;margin:4px 0 14px;font-weight:700}
+.screen.night .state{color:#FFE38A}.screen.day .state{color:var(--deep)}
+.apps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.app{border:0;border-radius:20px;padding:12px 6px 10px;background:rgba(255,255,255,.92);font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;position:relative}
+.app svg{display:block;margin:0 auto 4px}
+.app.blocked{background:rgba(255,255,255,.25);color:#D8D5F5}
+.app.blocked svg{opacity:.35}
+.app .lock{display:none;position:absolute;top:6px;right:8px}
+.app.blocked .lock{display:block}
+.app small{display:block;font-size:11.5px;font-weight:500}
+.pop{position:absolute;left:12px;right:12px;bottom:14px;background:#fff;border-radius:18px;padding:12px 14px;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.25);color:var(--ink)}
+.slider{margin:16px 0 4px}
+.slider input{width:100%;accent-color:var(--main)}
+.ticks{position:relative;height:18px;font-size:12px;color:var(--sub)}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.ctrls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.small-btn{background:#fff;border:2px solid var(--main);color:var(--deep);border-radius:999px;padding:6px 18px;font-size:15px;cursor:pointer;font-family:inherit;font-weight:700}
+.summary{background:#fff;border-radius:22px;padding:14px 18px;box-shadow:0 4px 0 var(--line);font-size:15.5px;margin:12px 0}
+.ask{background:#fff;border:3px dashed #BDB6F5;border-radius:26px;padding:20px;margin-top:26px;text-align:center}
+.yn button{background:#fff;border:2px solid var(--main);color:var(--deep);border-radius:999px;padding:8px 18px;margin:6px;font-size:15.5px;cursor:pointer;font-family:inherit;font-weight:700}
+.yn button.on{background:var(--main);color:#fff}
+.btn{display:inline-block;background:var(--main);color:#fff;font-weight:700;padding:12px 24px;border-radius:999px;text-decoration:none;font-size:16px;line-height:1.5;margin:12px 0 6px;box-shadow:0 4px 0 #4B3EB8}
+.fine{font-size:13px;color:var(--sub)}
+.back{display:block;text-align:center;margin-top:24px;font-size:14px;color:var(--sub)}
+.hide{display:none}
+@media(max-width:480px){.btn{font-size:14.5px;padding:12px 16px}.yn button{padding:8px 12px;font-size:14.5px}}
+</style>
+</head>
+<body>
+<header><svg width="20" height="20" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="#FFE38A"/></svg>Bedtime demo (prototype)</header>
+<div class="notice">Interactive simulation - this page does not block apps on your phone.</div>
+<div class="wrap">
+ <div id="quiz">
+  <div class="bar"><i id="prog"></i></div>
+  <div class="step" id="stepno"></div>
+  <div id="pic"></div>
+  <h1 id="q"></h1>
+  <div id="opts"></div>
+  <div class="nav"><button class="link" id="prev">← Back</button><button class="link" id="restart1">Start over</button></div>
+ </div>
+ <div id="result" class="hide">
+  <h1>Your simulated night</h1>
+  <div id="tags"></div>
+  <div class="summary" id="summary"></div>
+  <div class="phone"><div class="screen night" id="screen">
+   <div class="clock" id="clock">--:--</div>
+   <div class="state" id="state"></div>
+   <div class="apps" id="apps"></div>
+   <div class="pop hide" id="pop"></div>
+  </div></div>
+  <div class="slider">
+   <input type="range" id="time" min="0" max="780" step="15" aria-label="Simulated time">
+   <div class="ticks"><span style="left:0">9 pm</span><span style="left:23.1%">Midnight</span><span style="left:46.2%">3 am</span><span style="left:69.2%">6 am</span><span style="left:100%">10 am</span></div>
+  </div>
+  <div class="ctrls">
+   <button class="small-btn" id="play">▶ Play the night</button>
+   <button class="small-btn" id="jump">Jump to block start</button>
+  </div>
+  <p class="fine">Drag the clock or press play. Tap an app to try opening it. Instagram and YouTube are example apps only; the other two tiles show that unselected apps stay open.</p>
+  <div class="ask">
+   <p style="margin:0 0 6px;font-weight:700">If this worked on your phone, would you keep it turned on?</p>
+   <div class="yn"><button>I'd keep it on</button><button>I'd probably turn it off</button><button>Not sure</button></div>
+   <p id="thanks" class="hide" style="margin:10px 0 0">Thank you. Could you tell us why, in a 30-minute talk?</p>
+   <p class="fine" style="margin:6px 0 0">Your tap here is not saved.</p>
+   <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc2yRPi5olZq7VQknaySciW26WEOZUh8NRgrUNeDZ6ZnuHuow/viewform?usp=publish-editor" target="_blank" rel="noopener">Please tell us your story (30 min, online)</a>
+  </div>
+  <div class="ctrls" style="margin-top:20px"><button class="small-btn" id="restart2">↺ Start over</button></div>
+  <a class="back" href="LP.html">← Back to the first page</a>
+ </div>
+</div>
+<script>
+// ===== Illustrations (SVG, generic — not app logos) =====
+const ICONS = {
+ apps:'<svg viewBox="0 0 120 120" width="110" height="110"><circle cx="60" cy="60" r="56" fill="#ECEAFF"/><rect x="38" y="20" width="44" height="80" rx="10" fill="#fff" stroke="#6C5CE7" stroke-width="5"/><rect x="47" y="36" width="12" height="12" rx="3" fill="#8E84F0"/><rect x="61" y="36" width="12" height="12" rx="3" fill="#BDB6F5"/><rect x="47" y="52" width="12" height="12" rx="3" fill="#BDB6F5"/><rect x="61" y="52" width="12" height="12" rx="3" fill="#8E84F0"/></svg>',
+ moon:'<svg viewBox="0 0 120 120" width="110" height="110"><circle cx="60" cy="60" r="56" fill="#232150"/><path d="M78 72A26 26 0 0 1 48 34a26 26 0 1 0 30 38z" fill="#FFE38A"/><circle cx="34" cy="40" r="2" fill="#fff"/><circle cx="86" cy="34" r="2.4" fill="#fff"/><circle cx="84" cy="90" r="1.8" fill="#fff"/></svg>',
+ sun:'<svg viewBox="0 0 120 120" width="110" height="110"><circle cx="60" cy="60" r="56" fill="#FFF4CC"/><circle cx="60" cy="60" r="18" fill="#FFC94A"/><g stroke="#FFC94A" stroke-width="5" stroke-linecap="round"><path d="M60 28v-8M60 100v-8M28 60h-8M100 60h-8M37 37l-6-6M89 89l-6-6M37 83l-6 6M89 31l-6 6"/></g></svg>'
+};
+const APP_ICONS = {
+ ig:'<svg width="36" height="36" viewBox="0 0 36 36"><rect x="3" y="3" width="30" height="30" rx="9" fill="#8E84F0"/><rect x="9" y="11" width="18" height="14" rx="3" fill="#fff"/><circle cx="18" cy="18" r="4" fill="#8E84F0"/></svg>',
+ yt:'<svg width="36" height="36" viewBox="0 0 36 36"><rect x="3" y="3" width="30" height="30" rx="9" fill="#5B50C9"/><path d="M14 11l11 7-11 7z" fill="#fff"/></svg>',
+ alarm:'<svg width="36" height="36" viewBox="0 0 36 36"><rect x="3" y="3" width="30" height="30" rx="9" fill="#7CC8B0"/><circle cx="18" cy="19" r="8" fill="#fff"/><path d="M18 15v4l3 2" stroke="#7CC8B0" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+ notes:'<svg width="36" height="36" viewBox="0 0 36 36"><rect x="3" y="3" width="30" height="30" rx="9" fill="#FFC94A"/><path d="M11 13h14M11 18h14M11 23h9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>'
+};
+const LOCK = '<svg class="lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFE38A" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+
+// ===== Questions (from materials.txt section 10; prototype inputs, not research data) =====
+const QUESTIONS = [
+ {key:"apps",  ic:"apps", q:"Which example app would you block?", opts:[["ig","Instagram"],["yt","YouTube"],["both","Both"]]},
+ {key:"start", ic:"moon", q:"When should the block begin?",        opts:[["1380","11 pm"],["0","Midnight"],["60","1 am"]]},
+ {key:"end",   ic:"sun",  q:"When should access return?",          opts:[["360","6 am"],["420","7 am"],["480","8 am"]]}
+];
+const APPS = [["ig","Instagram"],["yt","YouTube"],["alarm","Alarm"],["notes","Notes"]];
+
+// ===== Behavior =====
+const ans = {}; let i = 0, timer = null;
+const $ = id => document.getElementById(id);
+const BASE = 21*60; // slider 0 = 9:00 pm
+const tod = v => (BASE + Number(v)) % 1440;
+function fmt(m){ const h=Math.floor(m/60), mm=m%60, ap=h<12?"am":"pm", h12=(h%12)||12; return h12+":"+String(mm).padStart(2,"0")+" "+ap; }
+function label(m){ return m===0 ? "Midnight" : fmt(m).replace(":00",""); }
+function inWindow(t,s,e){ return s<=e ? (t>=s && t<e) : (t>=s || t<e); }
+function selected(){ return ans.apps.v==="both" ? ["ig","yt"] : [ans.apps.v]; }
+
+function show(){
+ const Q = QUESTIONS[i];
+ $("prog").style.width = ((i+1)/QUESTIONS.length*100)+"%";
+ $("stepno").textContent = "Question "+(i+1)+" / "+QUESTIONS.length;
+ $("q").textContent = Q.q;
+ $("pic").innerHTML = ICONS[Q.ic];
+ $("prev").style.visibility = i===0 ? "hidden" : "visible";
+ $("opts").innerHTML = "";
+ Q.opts.forEach(([v,lab])=>{
+  const b = document.createElement("button"); b.className="opt"+(ans[Q.key]&&ans[Q.key].v===v?" sel":""); b.textContent=lab;
+  b.onclick = ()=>{ ans[Q.key]={v,label:lab}; i++; (i<QUESTIONS.length)?show():result(); };
+  $("opts").appendChild(b);
+ });
+}
+function result(){
+ $("quiz").classList.add("hide"); $("result").classList.remove("hide");
+ $("tags").innerHTML = QUESTIONS.map(Q=>'<span class="tag">'+ans[Q.key].label+'</span>').join("");
+ const names = selected().map(k=>APPS.find(a=>a[0]===k)[1]).join(" and ");
+ $("summary").innerHTML = "<b>"+names+"</b> "+(selected().length>1?"are":"is")+" blocked from <b>"+ans.start.label+"</b> until <b>"+ans.end.label+"</b>.";
+ const s = Number(ans.start.v);
+ $("time").value = ((s - 30 - BASE + 1440) % 1440); // 30 min before the block starts
+ render(); window.scrollTo(0,0);
+}
+function render(){
+ const t = tod($("time").value), s = Number(ans.start.v), e = Number(ans.end.v);
+ const on = inWindow(t,s,e), sel = selected();
+ $("clock").textContent = fmt(t);
+ const night = t>=19*60 || t<6*60;
+ $("screen").className = "screen "+(night?"night":"day");
+ $("state").textContent = on ? "Bedtime block ON · until "+ans.end.label : (t>=e && t<12*60 ? "Block ended at "+ans.end.label : "Block starts at "+ans.start.label);
+ $("apps").innerHTML = APPS.map(([k,n])=>{
+  const b = on && sel.includes(k);
+  return '<button class="app'+(b?' blocked':'')+'" data-k="'+k+'" data-n="'+n+'">'+LOCK+APP_ICONS[k]+n+'<small>'+(b?'Blocked':'Open')+'</small></button>';
+ }).join("");
+ document.querySelectorAll(".app").forEach(a=>a.onclick=()=>{
+  const p=$("pop"); p.classList.remove("hide");
+  p.innerHTML = a.classList.contains("blocked")
+   ? "🔒 <b>"+a.dataset.n+"</b> is blocked until "+ans.end.label+". (simulation)"
+   : "<b>"+a.dataset.n+"</b> would open now. (simulation)";
+  clearTimeout(p._t); p._t=setTimeout(()=>p.classList.add("hide"),2200);
+ });
+}
+function stop(){ clearInterval(timer); timer=null; $("play").textContent="▶ Play the night"; }
+$("time").oninput = ()=>{ stop(); render(); };
+$("play").onclick = ()=>{
+ if(timer){ stop(); return; }
+ if(Number($("time").value)>=780) $("time").value=0;
+ $("play").textContent="❚❚ Pause";
+ timer = setInterval(()=>{ const v=Number($("time").value)+15; $("time").value=Math.min(v,780); render(); if(v>=780) stop(); },220);
+};
+$("jump").onclick = ()=>{ stop(); $("time").value = (Number(ans.start.v) - BASE + 1440) % 1440; render(); };
+$("prev").onclick = ()=>{ if(i>0){ i--; show(); } };
+function restart(){ stop(); for(const k in ans) delete ans[k]; i=0; $("thanks").classList.add("hide");
+ document.querySelectorAll(".yn button").forEach(x=>x.classList.remove("on"));
+ $("result").classList.add("hide"); $("quiz").classList.remove("hide"); show(); window.scrollTo(0,0); }
+$("restart1").onclick = restart; $("restart2").onclick = restart;
+document.querySelectorAll(".yn button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".yn button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+ $("thanks").classList.remove("hide");
+});
+show();
+</script>
+</body>
+</html>

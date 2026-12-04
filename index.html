@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrolling past bedtime | Issue information page (student project)</title>
+<meta name="description" content="University students may keep scrolling on social media past the bedtime they intended. A student project describing this issue, what is still unknown, and the idea we want to test. Research is in progress.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scrolling past bedtime">
+<meta property="og:description" content="University students may keep scrolling past the bedtime they intended. What we know, what we do not know yet, and the idea we want to test.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--main:#6C5CE7;--deep:#3F338F;--night:#232150;--ink:#2E2B4A;--sub:#6B6890;--light:#ECEAFF;--bg:#F7F6FF;--moon:#FFE38A;--line:#DCD8FA}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Meiryo UI",Meiryo,"Noto Sans JP",system-ui,sans-serif;font-weight:500;color:var(--ink);line-height:1.7;font-size:17px;background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:8px;justify-content:center;padding:14px 0 0;color:#CFCBFF;font-weight:700;font-size:15px}
+.hero{background:linear-gradient(180deg,#1E1C47 0%,#3A3480 100%);color:#fff}
+.hero .in{padding:26px 0 30px;text-align:center}
+.hero h1{font-size:28px;line-height:1.5;margin:0 0 12px;color:#fff}
+.hero h1 span{background:linear-gradient(transparent 64%,rgba(255,227,138,.45) 64%)}
+.hero p{margin:0;color:#E6E4FF}
+.wave{display:block;width:100%;height:38px}
+.def{background:#fff;border-radius:22px;padding:18px 22px;box-shadow:0 4px 0 var(--line);margin:10px 0 0}
+.def strong{color:var(--deep)}
+section{padding:40px 0 8px}
+h2{display:flex;align-items:center;gap:12px;font-size:22px;color:var(--deep);margin:0 0 18px}
+.num{flex:none;width:42px;height:42px;border-radius:50%;background:var(--main);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:700}
+.label{display:inline-block;background:#FFF1C2;color:#6B5200;font-size:12.5px;border-radius:999px;padding:2px 12px;font-weight:700;margin-bottom:12px}
+.label.pending{background:#FFE1E1;color:#8A1F1F}
+.label.hyp{background:var(--light);color:var(--deep)}
+.box{background:#fff;border-radius:22px;padding:20px 22px;box-shadow:0 4px 0 var(--line);margin:0 0 14px}
+.box h3{margin:0 0 6px;font-size:17px;color:var(--deep)}
+.box p{margin:6px 0 0}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.timeline div{background:var(--light);border-radius:18px;padding:12px 8px}
+.timeline small{display:block;color:var(--sub);font-size:13px}
+.timeline b{display:block;color:var(--deep);font-size:17px;line-height:1.4}
+.cap{font-size:14px;color:var(--sub);margin:12px 0 0}
+.walls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.walls>div{background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 4px 0 var(--line);font-size:15.5px}
+.walls b{display:block;color:var(--deep);margin-bottom:6px}
+.walls .q{color:var(--sub);font-size:14.5px}
+ul{padding-left:20px;margin:8px 0 0}
+li{margin:4px 0}
+.direction{background:var(--light);border-radius:22px;padding:20px 22px;box-shadow:0 4px 0 #BDB6F5}
+.direction p{margin:8px 0 0}
+.note{font-size:14px;color:var(--sub)}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--main);color:#fff;font-weight:700;padding:12px 26px;border-radius:999px;text-decoration:none;font-size:16.5px;line-height:1.5;box-shadow:0 4px 0 #4B3EB8}
+.btn.white{background:#fff;color:var(--deep);box-shadow:0 4px 0 #BDB6F5}
+.center{text-align:center;margin:20px 0 0}
+.cta{background:linear-gradient(180deg,#3A3480,#1E1C47);color:#fff;text-align:center;padding:44px 0 50px;margin-top:44px;border-radius:40px 40px 0 0}
+.cta h2{color:#fff;justify-content:center}
+.cta .num{background:#fff;color:var(--deep)}
+.cta p{color:#E6E4FF}
+footer{padding:22px 20px;font-size:13px;color:var(--sub);text-align:center;background:#fff}
+@media(max-width:600px){body{font-size:16px}.hero h1{font-size:24px}.timeline{grid-template-columns:1fr 1fr}.walls{grid-template-columns:1fr}h2{font-size:20px}.btn{font-size:14.5px;padding:12px 18px}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+ <div class="brand">
+  <svg width="22" height="22" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="#FFE38A"/></svg>
+  Bedtime app block (student project)
+ </div>
+ <div class="in">
+  <h1><span>Scrolling past bedtime</span></h1>
+  <p>University students may keep scrolling on social media beyond the bedtime they intended.<br>Here is what we know so far, what we do not know yet, and the idea we want to test.</p>
+ </div>
+</div>
+<svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20c100-26 200-26 300 0s200 26 300 0 200-26 300 0 200 26 300 0v20H0z" fill="#F7F6FF"/></svg>
+</div>
+
+<main class="wrap">
+
+<p class="def"><strong>The issue we are looking at:</strong> university students who use social media near bedtime and sometimes continue longer than they intended. <br><span class="note">Possible harms such as delayed sleep and tiredness the next day are hypotheses. How often this happens across students, and what it leads to, has not been established.</span></p>
+
+<!-- 1. The author's experience -->
+<section id="experience">
+ <h2><span class="num">1</span>The author's experience</h2>
+ <div class="box">
+  <span class="label">One author's own night (n=1), not a survey or an interview</span>
+  <div class="timeline">
+   <div><small>Intended bedtime</small><b>12 am</b></div>
+   <div><small>Apps used</small><b>Instagram, YouTube</b></div>
+   <div><small>Stopped at</small><b>2 am</b></div>
+   <div><small>Next day</small><b>Tired</b></div>
+  </div>
+  <p class="cap">This is one person's report of one night. It does not show how often this happens, how common it is among students, or that phone use caused the tiredness. Interviews with other students have not been done yet.</p>
+ </div>
+</section>
+
+<!-- 2. The issue in data -->
+<section id="data">
+ <h2><span class="num">2</span>The issue in data</h2>
+ <div class="box">
+  <span class="label pending">Research pending</span>
+  <p>We have not collected or verified any statistics yet. We are not showing any numbers on this page until we have sources we can cite.</p>
+  <p>The times in section 1 are one person's report. They are not population statistics.</p>
+  <p class="note">For each statistic we add later, we will show the exact number, who was surveyed, what was measured, the survey year, the publisher, and a link to the source.</p>
+ </div>
+</section>
+
+<!-- 3. Why it has not been solved -->
+<section id="why">
+ <h2><span class="num">3</span>Why it has not been solved</h2>
+ <p><span class="label pending">Research pending</span></p>
+ <p>We do not know yet. These are the questions we want to answer, not findings.</p>
+ <div class="walls">
+  <div><b>Institutions and systems</b><span class="q">Are there systems or rules that make bedtime scrolling more or less likely?</span></div>
+  <div><b>Customs and group norms</b><span class="q">What social expectations exist around phone use in the evening?</span></div>
+  <div><b>The moment itself</b><span class="q">What actually happens during a night of scrolling past bedtime, and what interrupts it?</span></div>
+ </div>
+ <div class="box">
+  <h3>Existing solutions and their limits</h3>
+  <span class="label pending">Research pending</span>
+  <p>We have not yet studied which approaches students actually use, or how well they work for them. Types of approach we plan to look into:</p>
+  <ul>
+   <li>Reminders</li>
+   <li>Scheduled app restrictions</li>
+   <li>Keeping the phone away from the bed</li>
+  </ul>
+  <p class="note">These are things to investigate, not verified comparisons. We do not claim our idea is new or works better than any of them.</p>
+ </div>
+</section>
+
+<!-- 4. The direction we are considering -->
+<section id="direction">
+ <h2><span class="num">4</span>The direction we are considering</h2>
+ <div class="direction">
+  <span class="label hyp">Hypothesis, untested</span>
+  <p>For university students trying to stop bedtime scrolling, <strong>automatically blocking selected apps after a bedtime they choose</strong> may help them stop closer to their intended time than relying on their decision to stop alone.</p>
+  <p>The product idea: an app that blocks the apps you pick after the bedtime you set.</p>
+  <p>This is not a proven result. An open question: would people keep the block turned on, or switch it off or get around it? If we are wrong, please tell us.</p>
+ </div>
+ <p class="center"><a class="btn" href="LP.html">See the prototype and try the demo</a></p>
+</section>
+
+</main>
+
+<!-- 5. Please tell us your story -->
+<div class="cta" id="contact"><div class="wrap">
+ <h2><span class="num">5</span>Please tell us your story</h2>
+ <p>Do you keep scrolling after the bedtime you chose? What keeps you on your phone, and what have you tried?<br>Please talk with us online for 30 minutes.</p>
+ <a class="btn white" href="https://docs.google.com/forms/d/e/1FAIpQLSc2yRPi5olZq7VQknaySciW26WEOZUh8NRgrUNeDZ6ZnuHuow/viewform?usp=publish-editor" target="_blank" rel="noopener">Tell us your story (30 min, online)</a>
+</div></div>
+
+<footer>Made by students of Startup Training II, Chiba University, as part of their studies. We do not solicit for profit.</footer>
+</body>
+</html>
